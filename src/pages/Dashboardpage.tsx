@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
 import { Header } from '@/components/Header';
-import { eventsApi } from '@/services/api';
+import { dashboardApi } from '@/services/api';
 import type { Event, DashboardFilters } from '@/types';
 import { formatDate, formatTime, getStatusColor } from '@/lib/utils';
 import { toast } from 'sonner';
@@ -44,12 +44,12 @@ export function DashboardPage() {
     // Fetch events
     const { data: events, isLoading } = useQuery({
         queryKey: ['dashboard-events', filters],
-        queryFn: () => eventsApi.getEvents(filters),
+        queryFn: () => dashboardApi.getEvents(filters),
     });
 
     // Import mutation
     const importMutation = useMutation({
-        mutationFn: eventsApi.importEvent,
+        mutationFn: dashboardApi.importEvent,
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['dashboard-events'] });
             toast.success('Event imported successfully!');

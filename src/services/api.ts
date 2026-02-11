@@ -65,14 +65,6 @@ export const eventsApi = {
         return data.data;
     },
 
-    // Import event to platform
-    importEvent: async (payload: ImportEventPayload): Promise<Event> => {
-        const { data } = await api.post<ApiResponse<Event>>(`/events/${payload.eventId}/import`, {
-            importNotes: payload.importNotes,
-        });
-        return data.data;
-    },
-
     // Get featured events
     getFeaturedEvents: async (): Promise<Event[]> => {
         const { data } = await api.get<ApiResponse<Event[]>>('/events/featured');
@@ -82,6 +74,39 @@ export const eventsApi = {
     // Get categories
     getCategories: async (): Promise<string[]> => {
         const { data } = await api.get<ApiResponse<string[]>>('/events/categories');
+        return data.data;
+    },
+};
+
+// Dashboard API (Admin only)
+export const dashboardApi = {
+    // Get dashboard events with advanced filters
+    getEvents: async (filters?: DashboardFilters): Promise<Event[]> => {
+        const params = new URLSearchParams();
+
+        if (filters?.city) params.append('city', filters.city);
+        if (filters?.keyword) params.append('search', filters.keyword);
+        if (filters?.status && filters.status.length > 0) {
+            filters.status.forEach(s => params.append('status', s));
+        }
+        if (filters?.dateRange?.start) params.append('dateFrom', filters.dateRange.start);
+        if (filters?.dateRange?.end) params.append('dateTo', filters.dateRange.end);
+
+        const { data } = await api.get<ApiResponse<Event[]>>(`/dashboard/events?${params.toString()}`);
+        return data.data;
+    },
+
+    // Get dashboard stats
+    getStats: async () => {
+        const { data } = await api.get<ApiResponse<any>>('/dashboard/stats');
+        return data.data;
+    },
+
+    // Import event to platform
+    importEvent: async (payload: ImportEventPayload): Promise<Event> => {
+        const { data } = await api.post<ApiResponse<Event>>(`/dashboard/events/${payload.eventId}/import`, {
+            notes: payload.importNotes,
+        });
         return data.data;
     },
 };
