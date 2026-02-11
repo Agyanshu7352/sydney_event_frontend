@@ -49,6 +49,9 @@ export const eventsApi = {
 
         if (filters?.city) params.append('city', filters.city);
         if (filters?.keyword) params.append('search', filters.keyword);
+        if (filters?.status && filters.status.length > 0) {
+            filters.status.forEach(s => params.append('status', s));
+        }
         if (filters?.dateRange?.start) params.append('dateFrom', filters.dateRange.start);
         if (filters?.dateRange?.end) params.append('dateTo', filters.dateRange.end);
 
