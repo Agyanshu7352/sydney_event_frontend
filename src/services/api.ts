@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { Event, EmailSubscription, ImportEventPayload, DashboardFilters } from '@/types';
+import type { Event, EmailSubscription, ImportEventPayload, DashboardFilters, User } from '@/types';
 
 // Backend base URL (without /api suffix)
 const BACKEND_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
@@ -38,13 +38,7 @@ interface ApiResponse<T> {
 interface AuthCheckResponse {
     success: boolean;
     authenticated: boolean;
-    user?: {
-        id: string;
-        email: string;
-        name: string;
-        avatar?: string;
-        role: string;
-    };
+    user?: User;
 }
 
 // Events API
@@ -119,9 +113,8 @@ export const authApi = {
         return data;
     },
 
-    // Signup with email and password
     signup: async (email: string, password: string, name: string) => {
-        const { data } = await authInstance.post<{ success: boolean; message: string; user: AuthCheckResponse['user'] }>('/signup', {
+        const { data } = await authInstance.post<{ success: boolean; message: string; user: User }>('/signup', {
             email,
             password,
             name,
@@ -129,9 +122,8 @@ export const authApi = {
         return data;
     },
 
-    // Login with email and password
     login: async (email: string, password: string) => {
-        const { data } = await authInstance.post<{ success: boolean; message: string; user: AuthCheckResponse['user'] }>('/login', {
+        const { data } = await authInstance.post<{ success: boolean; message: string; user: User }>('/login', {
             email,
             password,
         });

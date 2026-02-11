@@ -100,6 +100,8 @@ export interface AuthContextType {
     loading: boolean;
     login: () => void;
     logout: () => void;
+    loginWithCredentials: (email: string, password: string) => Promise<{ success: boolean; message: string; user?: User }>;
+    signupWithCredentials: (email: string, password: string, name: string) => Promise<{ success: boolean; message: string; user?: User }>;
 }
 
 export interface ImportEventPayload {

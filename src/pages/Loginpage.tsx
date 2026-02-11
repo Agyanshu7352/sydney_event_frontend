@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/Authcontext';
-import { authApi } from '@/services/api';
 import { toast } from 'sonner';
 import { z } from 'zod';
 
@@ -15,7 +14,7 @@ const passwordSchema = z.string().min(6, 'Password must be at least 6 characters
 export function LoginPage() {
     const navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
-    const { user, login } = useAuth();
+    const { user, login, loginWithCredentials, signupWithCredentials } = useAuth();
 
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -66,11 +65,10 @@ export function LoginPage() {
 
         setIsLoading(true);
         try {
-            const response = await authApi.login(email, password);
+            const response = await loginWithCredentials(email, password);
             if (response.success) {
                 toast.success('Login successful!');
-                // The auth context will automatically update via checkAuth
-                window.location.href = '/';
+                navigate('/');
             }
         } catch (err: any) {
             const errorMessage = err.response?.data?.message || 'Failed to sign in';
@@ -94,11 +92,10 @@ export function LoginPage() {
 
         setIsLoading(true);
         try {
-            const response = await authApi.signup(email, password, name);
+            const response = await signupWithCredentials(email, password, name);
             if (response.success) {
                 toast.success('Account created successfully!');
-                // The auth context will automatically update via checkAuth
-                window.location.href = '/';
+                navigate('/');
             }
         } catch (err: any) {
             const errorMessage = err.response?.data?.message || 'Failed to create account';
